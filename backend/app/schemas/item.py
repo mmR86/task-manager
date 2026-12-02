@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 # validates new task data
@@ -14,6 +14,12 @@ class ItemUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=255)
     description: str | None = None
     is_completed: bool | None = None
+    @field_validator("title")
+    @classmethod
+    def title_must_not_be_null(cls, value):
+        if value is None:
+            raise ValueError("Title cannot be null.")
+        return value
 
 
 # defines the task information returned by the API

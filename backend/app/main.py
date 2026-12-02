@@ -2,6 +2,7 @@ import app.models
 from fastapi import FastAPI
 
 from app.api.v1.endpoints.auth import router as auth_router
+from app.api.v1.endpoints.item import router as item_router
 
 app = FastAPI(
     title="Task Manager API",
@@ -10,6 +11,7 @@ app = FastAPI(
 )
 
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(item_router, prefix="/api/v1")
 
 
 @app.get("/")
