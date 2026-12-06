@@ -1,5 +1,9 @@
 import { Link, Route, Routes } from "react-router-dom";
 
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import DashboardPage from "./pages/DashboardPage";
+
 function HomePage() {
   return (
     <main>
@@ -15,14 +19,6 @@ function HomePage() {
   );
 }
 
-function LoginPage() {
-  return <h1>Login page</h1>;
-}
-
-function RegisterPage() {
-  return <h1>Registration page</h1>;
-}
-
 function NotFoundPage() {
   return <h1>404 - Page not found</h1>;
 }
@@ -33,6 +29,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
