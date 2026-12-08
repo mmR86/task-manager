@@ -67,6 +67,15 @@ function DashboardPage() {
     await loadItems();
   }
 
+  async function handleEdit(
+    itemId: number,
+    title: string,
+    description: string | null,
+  ) {
+    await updateItem(itemId, { title, description });
+    await loadItems();
+  }
+
   function handleLogout() {
     localStorage.removeItem("access_token");
     navigate("/login");
@@ -94,7 +103,12 @@ function DashboardPage() {
 
       <ItemForm onCreate={handleCreate} />
 
-      <ItemList items={items} onToggle={handleToggle} onDelete={handleDelete} />
+      <ItemList
+        items={items}
+        onToggle={handleToggle}
+        onDelete={handleDelete}
+        onEdit={handleEdit}
+      />
     </main>
   );
 }

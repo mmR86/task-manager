@@ -1,12 +1,48 @@
+import { useState } from "react";
+import type { FormEvent } from "react";
 import type { Item } from "../types/item";
 
 interface ItemListProps {
   items: Item[];
   onToggle: (item: Item) => Promise<void>;
   onDelete: (itemId: number) => Promise<void>;
+  onEdit: (
+    itemId: number,
+    title: string,
+    description: string | null,
+  ) => Promise<void>;
 }
 
-function ItemList({ items, onToggle, onDelete }: ItemListProps) {
+function ItemList({ items, onToggle, onDelete, onEdit }: ItemListProps) {
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [error, setError] = useState("");
+
+  function startEditing(item: Item) {
+    setEditingId(item.id);
+    setTitle(item.title);
+    setDescription(item.description ?? "");
+    setError("");
+  }
+
+  async function handleSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (editingId === null || !title.trim()) {
+      setError("Task title cannot be empty.");
+      return;
+    }
+
+    try {
+      await onEdit(editingId, title.trim(), description.trim() || null);
+      setEditingId(null);
+      setError("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update task.");
+    }
+  }
+
   if (items.length === 0) {
     return <p>You don't have any tasks yet.</p>;
   }
@@ -18,26 +54,63 @@ function ItemList({ items, onToggle, onDelete }: ItemListProps) {
       <ul>
         {items.map((item) => (
           <li key={item.id}>
-            <label>
-              <input
-                type="checkbox"
-                checked={item.is_completed}
-                onChange={() => void onToggle(item)}
-              />
-              <span
-                style={{
-                  textDecoration: item.is_completed ? "line-through" : "none",
-                }}
-              >
-                {item.title}
-              </span>
-            </label>
+            {editingId === item.id ? (
+              <form onSubmit={handleSave}>
+                <label htmlFor={`edit-title-${item.id}`}>Title</label>
+                <input
+                  id={`edit-title-${item.id}`}
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  maxLength={255}
+                  required
+                />
 
-            {item.description && <p>{item.description}</p>}
+                <label htmlFor={`edit-description-${item.id}`}>
+                  Description
+                </label>
+                <textarea
+                  id={`edit-description-${item.id}`}
+                  value={description}
+                  onChange={(event) => setDescription(event.target.value)}
+                />
 
-            <button type="button" onClick={() => void onDelete(item.id)}>
-              Delete
-            </button>
+                {error && <p role="alert">{error}</p>}
+
+                <button type="submit">Save</button>
+                <button type="button" onClick={() => setEditingId(null)}>
+                  Cancel
+                </button>
+              </form>
+            ) : (
+              <>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={item.is_completed}
+                    onChange={() => void onToggle(item)}
+                  />
+                  <span
+                    style={{
+                      textDecoration: item.is_completed
+                        ? "line-through"
+                        : "none",
+                    }}
+                  >
+                    {item.title}
+                  </span>
+                </label>
+
+                {item.description && <p>{item.description}</p>}
+
+                <button type="button" onClick={() => startEditing(item)}>
+                  Edit
+                </button>
+
+                <button type="button" onClick={() => void onDelete(item.id)}>
+                  Delete
+                </button>
+              </>
+            )}
           </li>
         ))}
       </ul>
