@@ -1,23 +1,71 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import { getCurrentUser } from "../services/userServices";
+import {
+  getItems,
+  createItem,
+  updateItem,
+  deleteItem,
+} from "../services/itemServices";
+
 import type { User } from "../types/user";
+import type { Item, ItemCreate } from "../types/item";
+
+import ItemForm from "../components/ItemForm";
+import ItemList from "../components/ItemList";
 
 function DashboardPage() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState<User | null>(null);
-  const [error, setError] = useState("");
+  const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  async function loadItems() {
+    const data = await getItems();
+    setItems(data);
+  }
 
   useEffect(() => {
-    getCurrentUser()
-      .then(setUser)
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : "Could not load user.");
-      })
-      .finally(() => setLoading(false));
+    async function loadDashboard() {
+      try {
+        const [currentUser, userItems] = await Promise.all([
+          getCurrentUser(),
+          getItems(),
+        ]);
+
+        setUser(currentUser);
+        setItems(userItems);
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Could not load dashboard.",
+        );
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    void loadDashboard();
   }, []);
+
+  async function handleCreate(data: ItemCreate) {
+    await createItem(data);
+    await loadItems();
+  }
+
+  async function handleToggle(item: Item) {
+    await updateItem(item.id, {
+      is_completed: !item.is_completed,
+    });
+    await loadItems();
+  }
+
+  async function handleDelete(itemId: number) {
+    await deleteItem(itemId);
+    await loadItems();
+  }
 
   function handleLogout() {
     localStorage.removeItem("access_token");
@@ -27,26 +75,26 @@ function DashboardPage() {
   if (loading) {
     return (
       <main>
-        <p>Loading your account...</p>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main>
-        <p role="alert">{error}</p>
-        <button onClick={handleLogout}>Return to login</button>
+        <p>Loading dashboard...</p>
       </main>
     );
   }
 
   return (
     <main>
-      <h1>Dashboard</h1>
+      <h1>Task Manager</h1>
+
       {user && <p>Logged in as: {user.email}</p>}
 
-      <button onClick={handleLogout}>Log out</button>
+      <button type="button" onClick={handleLogout}>
+        Log out
+      </button>
+
+      {error && <p role="alert">{error}</p>}
+
+      <ItemForm onCreate={handleCreate} />
+
+      <ItemList items={items} onToggle={handleToggle} onDelete={handleDelete} />
     </main>
   );
 }
