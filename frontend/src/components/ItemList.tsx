@@ -48,7 +48,7 @@ function ItemList({ items, onToggle, onDelete, onEdit }: ItemListProps) {
   }
 
   return (
-    <section>
+    <section className="fade-in-fwd form">
       <h2>Your tasks</h2>
 
       <ul>
@@ -94,21 +94,25 @@ function ItemList({ items, onToggle, onDelete, onEdit }: ItemListProps) {
                       textDecoration: item.is_completed
                         ? "line-through"
                         : "none",
+                      fontSize: "150%",
                     }}
                   >
                     {item.title}
                   </span>
                 </label>
 
-                {item.description && <p>{item.description}</p>}
+                {item.description && (
+                  <p style={{ fontSize: "120%" }}>{item.description}</p>
+                )}
+                <nav className="nav-links">
+                  <button type="button" onClick={() => startEditing(item)}>
+                    Edit
+                  </button>
 
-                <button type="button" onClick={() => startEditing(item)}>
-                  Edit
-                </button>
-
-                <button type="button" onClick={() => void onDelete(item.id)}>
-                  Delete
-                </button>
+                  <button type="button" onClick={() => void onDelete(item.id)}>
+                    Delete
+                  </button>
+                </nav>
               </>
             )}
           </li>

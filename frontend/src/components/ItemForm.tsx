@@ -42,29 +42,36 @@ function ItemForm({ onCreate }: ItemFormProps) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>New task</h2>
+      <div className="form color-transition">
+        <h2 className="fade-in-fwd">New task</h2>
 
-      <label htmlFor="task-title">Title</label>
-      <input
-        id="task-title"
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        maxLength={255}
-        required
-      />
+        <div className="fade-in-fwd">
+          <label htmlFor="task-title">Title</label>
+          <br />
+          <input
+            id="task-title"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            maxLength={255}
+            required
+          />
+        </div>
 
-      <label htmlFor="task-description">Description (optional)</label>
-      <textarea
-        id="task-description"
-        value={description}
-        onChange={(event) => setDescription(event.target.value)}
-      />
+        <div className="fade-in-fwd">
+          <label htmlFor="task-description">Description (optional)</label>
+          <br />
+          <textarea
+            id="task-description"
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+          />
+        </div>
+        {error && <p role="alert">{error}</p>}
 
-      {error && <p role="alert">{error}</p>}
-
-      <button type="submit" disabled={submitting}>
-        {submitting ? "Adding..." : "Add task"}
-      </button>
+        <button type="submit" disabled={submitting} className="fade-in-fwd">
+          {submitting ? "Adding..." : "Add"}
+        </button>
+      </div>
     </form>
   );
 }

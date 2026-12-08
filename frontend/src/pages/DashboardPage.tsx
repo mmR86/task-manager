@@ -84,18 +84,18 @@ function DashboardPage() {
   if (loading) {
     return (
       <main>
-        <p>Loading dashboard...</p>
+        <p className="fade-in-fwd">Loading dashboard...</p>
       </main>
     );
   }
 
   return (
     <main>
-      <h1>Task Manager</h1>
+      <h1 className="slide-in-top">Task Manager</h1>
 
-      {user && <p>Logged in as: {user.email}</p>}
+      {user && <p className="slide-in-left">Logged in as: {user.email}</p>}
 
-      <button type="button" onClick={handleLogout}>
+      <button type="button" onClick={handleLogout} className="fade-in-fwd">
         Log out
       </button>
 

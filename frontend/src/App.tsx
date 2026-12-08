@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
@@ -7,13 +7,18 @@ import DashboardPage from "./pages/DashboardPage";
 function HomePage() {
   return (
     <main>
-      <h1>Task Manager</h1>
-      <p>Welcome to your task management application.</p>
+      <h1 className="slide-in-top">Task Manager</h1>
+      <p className="slide-in-left">
+        Welcome to your task management application.
+      </p>
 
-      <nav>
-        <Link to="/login">Login</Link>
-        {" | "}
-        <Link to="/register">Register</Link>
+      <nav className="nav-links">
+        <a href="/login" className="button-link fade-in-fwd">
+          Login
+        </a>
+        <a href="/register" className="button-link fade-in-fwd">
+          Register
+        </a>
       </nav>
     </main>
   );
