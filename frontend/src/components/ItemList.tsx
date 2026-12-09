@@ -55,9 +55,13 @@ function ItemList({ items, onToggle, onDelete, onEdit }: ItemListProps) {
         {items.map((item) => (
           <li key={item.id}>
             {editingId === item.id ? (
-              <form onSubmit={handleSave}>
+              <form
+                onSubmit={handleSave}
+                className="edit-form  color-transition"
+              >
                 <label htmlFor={`edit-title-${item.id}`}>Title</label>
                 <input
+                  style={{ width: "168px", marginTop: "-10px" }}
                   id={`edit-title-${item.id}`}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
@@ -69,20 +73,22 @@ function ItemList({ items, onToggle, onDelete, onEdit }: ItemListProps) {
                   Description
                 </label>
                 <textarea
+                  style={{ width: "168px", marginTop: "-10px" }}
                   id={`edit-description-${item.id}`}
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                 />
 
                 {error && <p role="alert">{error}</p>}
-
-                <button type="submit">Save</button>
-                <button type="button" onClick={() => setEditingId(null)}>
-                  Cancel
-                </button>
+                <div className="nav-links">
+                  <button type="submit">Save</button>
+                  <button type="button" onClick={() => setEditingId(null)}>
+                    Cancel
+                  </button>
+                </div>
               </form>
             ) : (
-              <>
+              <div className="item-box color-transition">
                 <label>
                   <input
                     type="checkbox"
@@ -95,6 +101,7 @@ function ItemList({ items, onToggle, onDelete, onEdit }: ItemListProps) {
                         ? "line-through"
                         : "none",
                       fontSize: "150%",
+                      marginLeft: "5px",
                     }}
                   >
                     {item.title}
@@ -113,7 +120,7 @@ function ItemList({ items, onToggle, onDelete, onEdit }: ItemListProps) {
                     Delete
                   </button>
                 </nav>
-              </>
+              </div>
             )}
           </li>
         ))}

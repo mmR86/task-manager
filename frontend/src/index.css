@@ -88,6 +88,19 @@ button:hover {
   margin-top: 15px;
 }
 
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.item-box {
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
 /**
  * ----------------------------------------
  * animation slide-in-top
